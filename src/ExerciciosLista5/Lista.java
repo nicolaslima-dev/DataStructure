@@ -1,8 +1,7 @@
 package ExerciciosLista5;
 
-public class Lista
-{
-	protected Elo prim;
+public class Lista {
+    protected Elo prim;
 
     protected class Elo {
         protected int dado;
@@ -12,12 +11,12 @@ public class Lista
             prox = null;
         }
 
-        public Elo(int elem){
+        public Elo(int elem) {
             dado = elem;
             prox = null;
         }
 
-        public Elo(int elem, Elo proxElem){
+        public Elo(int elem, Elo proxElem) {
             dado = elem;
             prox = proxElem;
         }
@@ -41,9 +40,8 @@ public class Lista
     public boolean busca(int elem) {
         Elo p;
 
-        for(p = prim; p != null; p = p.prox)
-        {
-            if(p.dado == elem)
+        for (p = prim; p != null; p = p.prox) {
+            if (p.dado == elem)
                 return true;
         }
 
@@ -54,16 +52,16 @@ public class Lista
         Elo p;
         Elo ant = null;
 
-        for(p = prim; ((p != null) && (p.dado != elem)); p = p.prox)
+        for (p = prim; ((p != null) && (p.dado != elem)); p = p.prox)
             ant = p;
 
         if (p == null)
             return false;
 
         if (p == prim)
-            prim = prim.prox; /* Remove elemento do in�cio. */
+            prim = prim.prox;
         else
-            ant.prox = p.prox;  /* Remove elemento do meio. */
+            ant.prox = p.prox;
 
         p = null;
 
@@ -75,8 +73,7 @@ public class Lista
 
         System.out.println("Elementos da lista:");
 
-        for(p = prim; p != null; p = p.prox)
-        {
+        for (p = prim; p != null; p = p.prox) {
             System.out.print(p.dado + " ");
         }
 
